@@ -1,0 +1,10 @@
+numpy
+pandas
+plotly
+requests
+tables
+tqdm
+colour
+cvxpy
+yfinance
+streamlit
