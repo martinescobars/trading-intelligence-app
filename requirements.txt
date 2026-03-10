@@ -8,3 +8,4 @@ colour
 cvxpy
 yfinance
 streamlit
+TA-Lib
