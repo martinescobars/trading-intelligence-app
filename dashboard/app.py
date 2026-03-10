@@ -74,7 +74,11 @@ indicator = st.sidebar.selectbox(
 # LOAD MARKET DATA
 # ---------------------------------------------------------
 
-data = load_price_data(ticker, start, end)
+@st.cache_data
+def cached_price_data(ticker, start, end):
+    return load_price_data(ticker, start, end)
+
+data = cached_price_data(ticker, start, end)
 
 data = compute_indicator(data, indicator)
 

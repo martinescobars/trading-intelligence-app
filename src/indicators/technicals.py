@@ -1,5 +1,4 @@
 import pandas as pd
-import numpy as np
 import talib
 
 
@@ -16,6 +15,9 @@ def compute_indicator(data, indicator):
     elif indicator == "RSI":
         values = talib.RSI(close, timeperiod=14)
 
+    else:
+        raise ValueError("Unknown indicator")
+
     data["indicator"] = pd.Series(values, index=data.index)
 
     return data
@@ -23,9 +25,7 @@ def compute_indicator(data, indicator):
 
 def yoy_return(data):
 
-    returns = data["Close"].pct_change(252)
-
-    data["yoy_return"] = returns
+    data["yoy_return"] = data["Close"].pct_change(252)
 
     return data
 
